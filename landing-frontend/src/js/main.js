@@ -7,14 +7,16 @@
  * - Zgoda Cookies i hooki pod GA4 / Meta Pixel
  */
 
-// 1. Bazowa baza wiedzy Mini-Symulatora (prawdziwe statusy z 6 baz DIET-MED)
+// 1. Bazowa baza wiedzy Mini-Symulatora (prawdziwe statusy z 8 baz DIET-MED)
 const SIM_AILMENTS = [
   { id: 'insulinoopornosc', label: 'Insulinooporność' },
   { id: 'hashimoto', label: 'Hashimoto' },
   { id: 'niedoczynnosc_tarczycy', label: 'Niedoczynność tarczycy' },
   { id: 'sibo', label: 'SIBO' },
   { id: 'lipoedema', label: 'Lipoedema' },
-  { id: 'nietolerancja_histaminy', label: 'Nietolerancja histaminy' }
+  { id: 'nietolerancja_histaminy', label: 'Nietolerancja histaminy' },
+  { id: 'cukrzyca', label: 'Cukrzyca' },
+  { id: 'nadcisnienie_tetnicze', label: 'Nadciśnienie tętnicze' }
 ];
 
 // Priorytety kliniczne zgodne z silnikiem diet-med-app:
@@ -44,7 +46,9 @@ const SIM_PRODUCTS = [
       sibo: 'zalecane',
       hashimoto: 'zalecane',
       nietolerancja_histaminy: 'dozwolone',
-      lipoedema: 'zalecane'
+      lipoedema: 'zalecane',
+      cukrzyca: 'zalecane',
+      nadcisnienie_tetnicze: 'zalecane'
     }
   },
   {
@@ -57,7 +61,9 @@ const SIM_PRODUCTS = [
       sibo: 'zalecane',
       hashimoto: 'zalecane',
       nietolerancja_histaminy: 'zalecane',
-      lipoedema: 'zalecane'
+      lipoedema: 'zalecane',
+      cukrzyca: 'zalecane',
+      nadcisnienie_tetnicze: 'dozwolone'
     }
   },
   {
@@ -70,7 +76,9 @@ const SIM_PRODUCTS = [
       sibo: 'zalecane',
       hashimoto: 'zalecane',
       nietolerancja_histaminy: 'zalecane',
-      lipoedema: 'zalecane'
+      lipoedema: 'zalecane',
+      cukrzyca: 'zalecane',
+      nadcisnienie_tetnicze: 'dozwolone'
     }
   },
   {
@@ -83,7 +91,9 @@ const SIM_PRODUCTS = [
       sibo: 'zalecane',
       hashimoto: 'zalecane',
       nietolerancja_histaminy: 'dozwolone',
-      lipoedema: 'zalecane'
+      lipoedema: 'zalecane',
+      cukrzyca: 'zalecane',
+      nadcisnienie_tetnicze: 'zalecane'
     }
   },
   {
@@ -96,7 +106,9 @@ const SIM_PRODUCTS = [
       sibo: 'dozwolone',
       hashimoto: 'zalecane',
       nietolerancja_histaminy: 'zalecane',
-      lipoedema: 'zalecane'
+      lipoedema: 'zalecane',
+      cukrzyca: 'zalecane',
+      nadcisnienie_tetnicze: 'zalecane'
     }
   },
   {
@@ -109,7 +121,9 @@ const SIM_PRODUCTS = [
       sibo: 'dozwolone',
       hashimoto: 'dozwolone',
       nietolerancja_histaminy: 'zalecane',
-      lipoedema: 'zalecane'
+      lipoedema: 'zalecane',
+      cukrzyca: 'zalecane',
+      nadcisnienie_tetnicze: 'zalecane'
     }
   },
   {
@@ -122,7 +136,9 @@ const SIM_PRODUCTS = [
       sibo: 'zalecane',
       hashimoto: 'dozwolone',
       nietolerancja_histaminy: 'zakazane',
-      lipoedema: 'dozwolone'
+      lipoedema: 'zalecane',
+      cukrzyca: 'zalecane',
+      nadcisnienie_tetnicze: 'dozwolone'
     }
   },
   {
@@ -135,7 +151,9 @@ const SIM_PRODUCTS = [
       sibo: 'dozwolone',
       hashimoto: 'zalecane',
       nietolerancja_histaminy: 'zalecane',
-      lipoedema: 'zalecane'
+      lipoedema: 'zalecane',
+      cukrzyca: 'zalecane',
+      nadcisnienie_tetnicze: 'zalecane'
     }
   },
   {
@@ -148,7 +166,9 @@ const SIM_PRODUCTS = [
       sibo: 'dozwolone',
       hashimoto: 'zalecane',
       nietolerancja_histaminy: 'zakazane',
-      lipoedema: 'zalecane'
+      lipoedema: 'zalecane',
+      cukrzyca: 'zalecane',
+      nadcisnienie_tetnicze: 'zalecane'
     }
   },
   {
@@ -161,7 +181,9 @@ const SIM_PRODUCTS = [
       sibo: 'dozwolone',
       hashimoto: 'zalecane',
       nietolerancja_histaminy: 'zalecane',
-      lipoedema: 'zalecane'
+      lipoedema: 'zalecane',
+      cukrzyca: 'zalecane',
+      nadcisnienie_tetnicze: 'zalecane'
     }
   },
   {
@@ -174,7 +196,9 @@ const SIM_PRODUCTS = [
       sibo: 'zalecane',
       hashimoto: 'zalecane',
       nietolerancja_histaminy: 'zalecane',
-      lipoedema: 'zalecane'
+      lipoedema: 'dozwolone',
+      cukrzyca: 'dozwolone',
+      nadcisnienie_tetnicze: 'dozwolone'
     }
   },
   {
@@ -187,7 +211,9 @@ const SIM_PRODUCTS = [
       sibo: 'ograniczone',
       hashimoto: 'dozwolone',
       nietolerancja_histaminy: 'dozwolone',
-      lipoedema: 'dozwolone'
+      lipoedema: 'zalecane',
+      cukrzyca: 'zalecane',
+      nadcisnienie_tetnicze: 'zalecane'
     }
   },
   {
@@ -200,7 +226,9 @@ const SIM_PRODUCTS = [
       sibo: 'dozwolone',
       hashimoto: 'ograniczone',
       nietolerancja_histaminy: 'ograniczone',
-      lipoedema: 'ograniczone'
+      lipoedema: 'ograniczone',
+      cukrzyca: 'ograniczone',
+      nadcisnienie_tetnicze: 'ograniczone'
     }
   },
   {
@@ -213,7 +241,9 @@ const SIM_PRODUCTS = [
       sibo: 'zalecane',
       hashimoto: 'zalecane',
       nietolerancja_histaminy: 'ograniczone',
-      lipoedema: 'zalecane'
+      lipoedema: 'zalecane',
+      cukrzyca: 'zalecane',
+      nadcisnienie_tetnicze: 'ograniczone'
     }
   }
 ];
