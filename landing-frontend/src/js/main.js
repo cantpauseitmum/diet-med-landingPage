@@ -1,6 +1,6 @@
 /**
  * Diet-Med App Landing Page — Skrypt główny
- * - Dynamiczne mapowanie URL do Live Demo (landing.diet-med-app -> app.diet-med-app)
+ * - Dynamiczne mapowanie URL do Live Demo (page.diet-med-tdp.pl -> app.diet-med-tdp.pl)
  * - Przełączanie makiet Phone Mockup (4 moduły aplikacji mobilnej)
  * - Interaktywny Mini-Symulator Lodówki & Agenta AI z prawdziwymi regułami DIET-MED
  * - Obsługa formularzy Waiting List i Konsultacji Online (POST /api/waitlist, /api/consultations)
@@ -266,13 +266,14 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
- * Dynamiczne wyliczanie adresu Demo (app.diet-med-app) względem bieżącego hosta landing.diet-med-app
+ * Dynamiczne wyliczanie adresu Demo (app.diet-med-tdp.pl) względem bieżącego hosta (page. / landing.)
  */
 function setupDemoLinks() {
-  let demoUrl = (window.DIET_MED_CONFIG && window.DIET_MED_CONFIG.DEMO_URL) || 'https://app.diet-med-app.pl';
+  let demoUrl = (window.DIET_MED_CONFIG && window.DIET_MED_CONFIG.DEMO_URL) || 'https://app.diet-med-tdp.pl';
   const host = window.location.hostname || '';
-  if (host.startsWith('landing.')) {
-    demoUrl = `${window.location.protocol}//app.${host.slice('landing.'.length)}`;
+  const prefixMatch = host.match(/^(page|landing)\./);
+  if (prefixMatch) {
+    demoUrl = `${window.location.protocol}//app.${host.slice(prefixMatch[0].length)}`;
   }
 
   document.querySelectorAll('[data-demo-link="true"]').forEach((link) => {

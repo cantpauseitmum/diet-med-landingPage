@@ -1,6 +1,6 @@
 # Diet-Med Landing Page (`diet-med-landingPage`)
 
-Kompletny, samodzielny projekt strony produktowej promującej docelową aplikację mobilną **Diet-Med App** i kierującej użytkowników do działającej wersji Live Demo w [`../diet-med-app`](../diet-med-app) (`app.diet-med-app`).
+Kompletny, samodzielny projekt strony produktowej promującej docelową aplikację mobilną **Diet-Med App** i kierującej użytkowników do działającej wersji Live Demo w [`../diet-med-app`](../diet-med-app) (`app.diet-med-tdp.pl`).
 
 ## Architektura 3 kontenerów (`docker-compose.yml`)
 
@@ -13,8 +13,8 @@ Kompletny, samodzielny projekt strony produktowej promującej docelową aplikacj
    - `POST /api/consultations` – rejestracja zgłoszenia na konsultację online MAKRO,
    - `GET /api/health` – healthcheck aplikacji.
 3. **`landing-frontend`** (`diet-med-landing-frontend`, Nginx + HTML5/CSS3/Vanilla JS, domyślny port hosta `3001`):
-   - Sekcja Hero z bezpośrednim CTA do **Live Demo** (`app.diet-med-app`) oraz **Waiting Listy** + Phone Mockup,
-   - Teksty marki DIET-MED (Olga Felicjaniak) ujednolicone do **4 kategorii** (*Zalecane, Dozwolone, Ograniczone, Zakazane*) oraz **6 aktywnych schorzeń** z Demo,
+   - Sekcja Hero z bezpośrednim CTA do **Live Demo** (`app.diet-med-tdp.pl`) oraz **Waiting Listy** + Phone Mockup,
+   - Teksty marki DIET-MED (Olga Felicjaniak) ujednolicone do **4 kategorii** (*Zalecane, Dozwolone, Ograniczone, Zakazane*) oraz **8 aktywnych schorzeń** z Demo,
    - Interaktywna prezentacja **4 ekranów aplikacji mobilnej** (Phone Mockups),
    - **Mini-Symulator „Lodówka & Agent AI (4 posiłki)”** wykorzystujący rzeczywiste statusy i reguły konfliktów z bazy DIET-MED + kalkulator biometrii (wzrost, waga, aktywność),
    - Podstrona [`polityka-prywatnosci.html`](./landing-frontend/src/polityka-prywatnosci.html) (RODO), banner cookies oraz gotowe miejsca na **Google Analytics 4 (GA4)** i **Meta Pixel**.
@@ -23,7 +23,7 @@ Kompletny, samodzielny projekt strony produktowej promującej docelową aplikacj
 
 1. **Google Analytics 4 & Meta Pixel:** Wpisz swoje identyfikatory (`GA4_ID`, `META_PIXEL_ID`) w `landing-frontend/src/index.html` (sekcja `<head>` oraz `window.DIET_MED_CONFIG`) oraz w `polityka-prywatnosci.html`.
 2. **Zdjęcie Olgi Felicjaniak:** Wgraj zdjęcie do `landing-frontend/src/assets/olga.jpg` (do tego czasu automatycznie wyświetla się estetyczny monogram `OF`).
-3. **Domeny (`landing.diet-med-app` & `app.diet-med-app`):** Wszystkie linki Demo automatycznie zamieniają prefiks `landing.` na `app.` w bieżącej domenie (z domyślnym fallbackiem `https://app.diet-med-app.pl` z `DIET_MED_CONFIG.DEMO_URL`).
+3. **Domeny (`page.diet-med-tdp.pl` & `app.diet-med-tdp.pl`):** Wszystkie linki Demo automatycznie zamieniają prefiks `page.` (lub `landing.`) na `app.` w bieżącej domenie (z domyślnym fallbackiem `https://app.diet-med-tdp.pl` z `DIET_MED_CONFIG.DEMO_URL`).
 4. **Uruchomienie lokalne (Docker Compose):**
    ```bash
    cp .env.example .env
@@ -41,4 +41,4 @@ Kompletny, samodzielny projekt strony produktowej promującej docelową aplikacj
      - `https://github.com/cantpauseitmum/diet-med-landingPage.git#main:landing-db`
      - `https://github.com/cantpauseitmum/diet-med-landingPage.git#main:landing-backend`
      - `https://github.com/cantpauseitmum/diet-med-landingPage.git#main:landing-frontend`
-   - **Cloudflare Tunnel:** Skieruj subdomenę `landing.diet-med-app.*` na port `3001` (lub bezpośrednio na kontener `diet-med-landing-frontend:80` w sieci Dockera).
+   - **Cloudflare Tunnel:** Skieruj subdomenę `page.diet-med-tdp.pl` na `http://diet-med-landing-frontend:80` oraz `app.diet-med-tdp.pl` na `http://diet-med-frontend:80` w sieci Dockera `diet-med-net`.
